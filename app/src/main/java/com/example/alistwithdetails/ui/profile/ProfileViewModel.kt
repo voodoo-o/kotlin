@@ -19,20 +19,22 @@ class ProfileViewModel @Inject constructor(
     val profileState: StateFlow<ProfileData> = repository.profileFlow.stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5000),
-        initialValue = ProfileData("", "", "")
+        initialValue = ProfileData("", "", "", "") // Add empty string for new field
     )
 
     fun saveProfile(
         fullName: String,
         avatarUri: String,
-        resumeUrl: String
+        resumeUrl: String,
+        favoriteTime: String // Add new parameter
     ) {
         viewModelScope.launch {
             repository.saveProfile(
                 ProfileData(
                     fullName = fullName,
                     avatarUri = avatarUri,
-                    resumeUrl = resumeUrl
+                    resumeUrl = resumeUrl,
+                    favoriteTime = favoriteTime // Pass new parameter
                 )
             )
         }

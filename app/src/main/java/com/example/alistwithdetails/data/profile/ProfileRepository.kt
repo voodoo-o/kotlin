@@ -21,13 +21,15 @@ class ProfileRepository @Inject constructor(@ApplicationContext private val cont
         val FULL_NAME = stringPreferencesKey("full_name")
         val AVATAR_URI = stringPreferencesKey("avatar_uri")
         val RESUME_URL = stringPreferencesKey("resume_url")
+        val FAVORITE_TIME = stringPreferencesKey("favorite_time") // New key
     }
 
     val profileFlow: Flow<ProfileData> = context.dataStore.data.map {
         ProfileData(
             fullName = it[Keys.FULL_NAME] ?: "",
             avatarUri = it[Keys.AVATAR_URI] ?: "",
-            resumeUrl = it[Keys.RESUME_URL] ?: ""
+            resumeUrl = it[Keys.RESUME_URL] ?: "",
+            favoriteTime = it[Keys.FAVORITE_TIME] ?: "" // Load new field
         )
     }
 
@@ -36,6 +38,7 @@ class ProfileRepository @Inject constructor(@ApplicationContext private val cont
             it[Keys.FULL_NAME] = profileData.fullName
             it[Keys.AVATAR_URI] = profileData.avatarUri
             it[Keys.RESUME_URL] = profileData.resumeUrl
+            it[Keys.FAVORITE_TIME] = profileData.favoriteTime // Save new field
         }
     }
 }
