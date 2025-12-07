@@ -1,4 +1,4 @@
-package com.example.alistwithdetails.notifications
+package com.example.alistwithdetails.profile.notifications
 
 import android.app.AlarmManager
 import android.app.NotificationChannel
@@ -8,7 +8,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Build
 import androidx.annotation.RequiresApi
-import com.example.alistwithdetails.data.profile.ProfileData
+import com.example.alistwithdetails.profile.data.ProfileData
 import java.util.Calendar
 
 class NotificationScheduler(private val context: Context) {
@@ -43,9 +43,7 @@ class NotificationScheduler(private val context: Context) {
         }
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && !alarmManager.canScheduleExactAlarms()) {
-            // Handle case where exact alarms are not allowed
-            // For simplicity, we are not handling this case here, but in a real app you should.
-            return
+            return // In a real app, you should guide the user to the settings screen.
         }
 
         alarmManager.setExact(

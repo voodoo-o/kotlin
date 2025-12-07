@@ -1,9 +1,9 @@
-package com.example.alistwithdetails.ui.profile
+package com.example.alistwithdetails.profile.ui
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.alistwithdetails.data.profile.ProfileData
-import com.example.alistwithdetails.data.profile.ProfileRepository
+import com.example.alistwithdetails.profile.data.ProfileData
+import com.example.alistwithdetails.profile.data.ProfileRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -19,14 +19,14 @@ class ProfileViewModel @Inject constructor(
     val profileState: StateFlow<ProfileData> = repository.profileFlow.stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5000),
-        initialValue = ProfileData("", "", "", "") // Add empty string for new field
+        initialValue = ProfileData("", "", "", "")
     )
 
     fun saveProfile(
         fullName: String,
         avatarUri: String,
         resumeUrl: String,
-        favoriteTime: String // Add new parameter
+        favoriteTime: String
     ) {
         viewModelScope.launch {
             repository.saveProfile(
@@ -34,7 +34,7 @@ class ProfileViewModel @Inject constructor(
                     fullName = fullName,
                     avatarUri = avatarUri,
                     resumeUrl = resumeUrl,
-                    favoriteTime = favoriteTime // Pass new parameter
+                    favoriteTime = favoriteTime
                 )
             )
         }

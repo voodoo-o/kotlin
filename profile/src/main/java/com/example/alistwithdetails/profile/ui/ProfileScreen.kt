@@ -1,4 +1,4 @@
-package com.example.alistwithdetails.ui.profile
+package com.example.alistwithdetails.profile.ui
 
 import android.app.DownloadManager
 import android.content.Context
@@ -33,7 +33,6 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
 import coil.compose.rememberAsyncImagePainter
-import com.example.alistwithdetails.ui.navigation.Screen
 
 @Composable
 fun ProfileScreen(
@@ -45,7 +44,7 @@ fun ProfileScreen(
 
     Scaffold(
         floatingActionButton = {
-            FloatingActionButton(onClick = { navController.navigate(Screen.EditProfile.route) }) {
+            FloatingActionButton(onClick = { /* TODO: Navigation needs to be handled via interface */ }) {
                 Icon(Icons.Default.Edit, contentDescription = "Edit Profile")
             }
         }

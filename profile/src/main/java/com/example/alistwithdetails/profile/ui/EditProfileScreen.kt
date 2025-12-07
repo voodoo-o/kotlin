@@ -1,4 +1,4 @@
-package com.example.alistwithdetails.ui.profile
+package com.example.alistwithdetails.profile.ui
 
 import android.Manifest
 import android.app.TimePickerDialog
@@ -26,9 +26,9 @@ import androidx.core.content.FileProvider
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
 import coil.compose.rememberAsyncImagePainter
-import com.example.alistwithdetails.BuildConfig
-import com.example.alistwithdetails.data.profile.ProfileData
-import com.example.alistwithdetails.notifications.NotificationScheduler
+import com.example.alistwithdetails.profile.BuildConfig
+import com.example.alistwithdetails.profile.data.ProfileData
+import com.example.alistwithdetails.profile.notifications.NotificationScheduler
 import java.io.File
 import java.text.SimpleDateFormat
 import java.util.*
